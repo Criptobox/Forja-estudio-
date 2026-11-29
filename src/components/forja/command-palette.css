@@ -1,0 +1,17 @@
+/* Paleta de comandos (función nueva B1) — ajustes finos sobre cmdk y el
+ * Dialog que ya existen (ui/command.tsx + ui/dialog.tsx). Cero hex: todo
+ * color sale de tokens, como manda «Reglas del juego» del backlog. */
+
+/* La acción seleccionada con las flechas lleva un riel del acento vivo,
+ * igual que la pestaña activa de la barra móvil (mismo lenguaje). */
+[data-slot="command-item"][data-selected="true"] {
+  box-shadow: inset 2px 0 0 var(--forja-acento);
+}
+
+/* El atajo de teclado es un lujito: a 320 px se esconde y manda la
+ * etiqueta, que es lo que se lee. */
+@media (max-width: 374px) {
+  [data-slot="command-shortcut"] {
+    display: none;
+  }
+}

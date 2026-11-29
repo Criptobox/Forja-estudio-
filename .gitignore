@@ -1,23 +1,87 @@
-# Android / Gradle
-.gradle/
-build/
-local.properties
-*.apk
-*.aab
-.idea/
-*.iml
-captures/
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Signing: NEVER commit keys
-*.jks
-*.keystore
-keystore.properties
+# dependencies — el lockfile del proyecto es package-lock.json
+node_modules
+bun.lock
+bun.lockb
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Node (if tooling is added)
-node_modules/
+# testing
+/coverage
+/test-results/
+/playwright-report/
 
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
+*.pem
 
-# Cloudflare Worker local secrets
-backend/worker/.dev.vars
-backend/worker/.wrangler/
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+local-*
+.claude
+.z-ai-config
+*.log
+dev.log
+dev.out.log
+test
+prompt
+
+server.log
+# Skills directory
+/skills/
+# Forja IA — artefactos locales
+/download/
+/workspace/
+/upload/
+/tool-results/
+/.zscripts/
+/db/
+/forja-ia-v*.zip
+# parches de entrega generados con git format-patch: viven fuera del árbol
+/patches/
+
+# ejemplo de entorno SÍ se versiona
+!.env.example
+
+# Los escribe `next dev` en cada arranque (generate-agent-files.js), no son
+# código del proyecto. Mismo criterio que next-env.d.ts: fuera del control de
+# versiones para que no aparezcan como cambios sueltos cada vez.
+/AGENTS.md
+/CLAUDE.md
+
+# capturas de verificación local
+tmp/
+
+# caché incremental de TypeScript
+*.tsbuildinfo
+
+# Bitácora de desarrollo (auditoría v4.71.3): 400+ KB de historia de trabajo
+# que no aporta al código y complica cada clon. Vivirá solo en local.
+/worklog.md

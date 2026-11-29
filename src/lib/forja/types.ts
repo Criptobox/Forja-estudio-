@@ -1,0 +1,490 @@
+/** Forja IA — Tipos centrales */
+
+import type { MessageFork, SessionThread } from "./branches";
+
+export type { MessageFork, SessionThread };
+
+export type Role = "user" | "assistant" | "system";
+
+export interface ChatMessage {
+  /** cuántas respuestas se combinaron para producir esta (modo consenso) */
+  consensusOf?: number;
+  id: string;
+  role: Role;
+  content: string;
+  /** razonamiento del modelo (si lo expone) */
+  reasoning?: string;
+  /** modelo (modelKey) que generó la respuesta */
+  model?: string;
+  /** esta respuesta la generó el preset FORJA WEB. La interfaz no nombra al
+   * proveedor real (Kimi, Groq, Gemini…) cuando esto es true — de cara al
+   * usuario, quien responde es "Forja IA"; el proveedor real sigue
+   * guardado en `model` para salud/cuotas/depuración, solo no se enseña. */
+  viaForjaWeb?: boolean;
+  createdAt: number;
+  error?: boolean;
+  /** el error es que no hay ninguna IA conectada: el mensaje lleva el botón para conectarla */
+  sinModelos?: boolean;
+  /** duración en ms de la generación */
+  elapsedMs?: number;
+  /** imágenes adjuntas (solo mensajes del usuario) */
+  attachments?: Attachment[];
+  /** documentos adjuntos con texto extraído (PDF, TXT…) */
+  docTexts?: DocText[];
+  /** elementos señalados en la vista previa: la petición se refiere a ellos */
+  senalados?: import("./senalar").ElementoSenalado[];
+  /** Propuesta de diseño antes de construir (`propuesta-diseno.ts`). Un
+   * mensaje con esto es una tarjeta local: no viaja al modelo. */
+  propuestaDiseno?: import("./propuesta-diseno").PropuestaDiseno;
+  /** FORJA WEB con Tinta (`tinta/forja-web.ts`): la app diseñada con la
+   * biblioteca. La vista previa la enseña; el texto es la frase del modelo. */
+  tintaApp?: import("./tinta/forja-web").AppTinta;
+  /** Mientras se diseña con Tinta: en qué paso va (no se guarda al terminar). */
+  tintaProgreso?: { paso: import("./tinta/forja-web").PasoTurno; cambio: boolean };
+  /** En el mensaje del usuario: la dirección que eligió en la propuesta. */
+  direccionElegida?: string;
+  /** En el mensaje del usuario: datos que no dio y NO se deben inventar. */
+  datosPendientes?: string[];
+  /** imagen generada por IA (modo imagen / Pollinations) */
+  generatedImage?: { url: string; prompt: string };
+  /** % de contexto ahorrado en esta respuesta (compresión + versiones superadas de archivos que no se reenvían), si > 0 */
+  ctxSaved?: number;
+  /** nº de datos personales enmascarados en lo que se envió (escudo PII) */
+  piiMasked?: number;
+  /** qué contexto viajó con la petición que produjo esta respuesta, contado
+   * de lo que SE ENVIÓ. Se guarda en el mensaje para que se pueda mirar
+   * después, no solo en el momento (ver `contexto-usado.ts`). */
+  contexto?: import("./contexto-usado").ContextoUsado;
+  /** esta respuesta la dirigió un equipo: cuántos ejecutores hubo, cuántos
+   * entregaron y cuántas llamadas costó en total (ver `orquesta.ts`). */
+  orquesta?: { ejecutores: number; entregaron: number; llamadas: number };
+  /** La ficha técnica de esta respuesta: por qué salió lo que salió.
+   *
+   * Todo esto ya se medía y vivía en sitios distintos —o en ninguno—. Junto,
+   * responde a la pregunta que nadie podía responder: qué se envió, con qué,
+   * qué se quitó por el camino y qué costó. Ver `ficha-respuesta.ts`. */
+  ficha?: import("./ficha-respuesta").FichaRespuesta;
+  /** mensaje que escribe la app, no la persona (p. ej. «continúa el trabajo»).
+   * Viaja al modelo igual, pero se pinta en pequeño para no parecer tuyo. */
+  instruction?: boolean;
+}
+
+/** Documento adjunto cuyo texto se extrajo localmente */
+export interface DocText {
+  id: string;
+  name: string;
+  /** texto extraído (lo que se envía al modelo) */
+  text: string;
+  /** tamaño aproximado del texto en caracteres */
+  chars: number;
+}
+
+/** Imagen adjunta a un mensaje.
+ *
+ * El binario (la `dataUrl` completa) vive en IndexedDB desde la v3.14; aquí
+ * solo queda la ficha con el `blobId` que lo recupera. `dataUrl` se mantiene
+ * opcional para tres casos:
+ *   1. En memoria, justo tras crear el adjunto con `fileToAttachment`,
+ *      aún no se ha persistido: el componente lo pinta directo.
+ *   2. En sesiones antiguas migradas: se rellena a demanda desde IDB.
+ *   3. En sesiones antiguas sin migrar (o si IDB falló): sigue ahí como
+ *      respuesto, igual que antes. */
+export interface Attachment {
+  id: string;
+  name: string;
+  /** tipo MIME, ej. image/jpeg */
+  mediaType: string;
+  /** data URL completa (data:image/…;base64,…).
+   * Opcional desde v3.14: el binario vive en IndexedDB bajo `blobId`. */
+  dataUrl?: string;
+  /** clave del binario en IndexedDB (`forja-attachments`). Igual a `id`
+   * para los adjuntos creados tras la migración; ausente en los viejos
+   * que no se hayan podido mover. */
+  blobId?: string;
+  /** tamaño aproximado en bytes */
+  size: number;
+}
+
+/** Prompt guardado en la biblioteca */
+export interface PromptItem {
+  id: string;
+  title: string;
+  content: string;
+  category: string;
+  builtin?: boolean;
+}
+
+/** Mapa compacto de un proyecto que la IA está construyendo (ahorra tokens al continuar) */
+export interface ProjectFileEntry {
+  /** nombre del archivo, ej. index.html */
+  name: string;
+  /** html | css | js | img | otro */
+  kind: string;
+  /** resumen de una línea de qué contiene */
+  summary: string;
+  /** archivos locales a los que referencia (a href, script src, link href…) */
+  links?: string[];
+  /** funcionalidades detectadas EN este archivo */
+  features?: string[];
+  /** tecnologías detectadas en este archivo */
+  tech?: string[];
+}
+
+/** Instantánea del mapa para el historial (inspirado en el versionado de Obsidian) */
+export interface MapSnapshot {
+  at: number;
+  /** qué cambió, ej. «+2 archivos · +1 funcionalidad» */
+  label: string;
+  name: string;
+  description: string;
+  files: ProjectFileEntry[];
+  features: string[];
+  notes: string[];
+}
+
+export interface ProjectMap {
+  name: string;
+  description: string;
+  files: ProjectFileEntry[];
+  /** funcionalidades ya implementadas */
+  features: string[];
+  /** notas de memoria añadidas por el usuario o el modelo (estilo Obsidian) */
+  notes?: string[];
+  /** historial de versiones del mapa (más reciente primero, máx. 6) */
+  history?: MapSnapshot[];
+  updatedAt: number;
+}
+
+/** Skill instalable que mejora el comportamiento del modelo */
+export interface SkillItem {
+  id: string;
+  name: string;
+  description: string;
+  /** emoji identificador */
+  icon: string;
+  /** instrucciones que se inyectan en el system prompt */
+  instructions: string;
+  builtin?: boolean;
+  enabled: boolean;
+  /** permisos analizados del texto al instalarla (skill-permissions.ts) */
+  permissions?: import("./skill-permissions").SkillPermissionInfo;
+  /** tipos de encargo para los que sirve. Se usa para PROPONERLA cuando lo
+   *  que escribes encaja — nunca para activarla sola. */
+  kinds?: import("./task-router").TaskKind[];
+}
+
+export interface Session {
+  id: string;
+  title: string;
+  createdAt: number;
+  updatedAt: number;
+  messages: ChatMessage[];
+  /** modelKey fijo para esta sesión (opcional) */
+  modelKey?: string | null;
+  pinned?: boolean;
+  /** mapa del proyecto que se construye en esta sesión (memoria compacta) */
+  projectMap?: ProjectMap | null;
+  /** memoria negativa: archivos que el agente NO puede tocar en esta sesión.
+   * Van por sesión y no globales porque «no toques Header.tsx» habla de UN
+   * proyecto (ver `reglas-no.ts`). */
+  reglasNo?: import("./reglas-no").ReglaNo[];
+  /** ramas alternativas por punto de bifurcación (regenerar y editar no borran) */
+  forks?: Record<string, MessageFork>;
+  /** hilos archivados: otros temas dentro de esta misma conversación */
+  threads?: SessionThread[];
+  /** nombre del hilo que se está viendo */
+  threadName?: string;
+}
+
+/** Límite de renderizado por mensaje (protege de bucles degenerados del modelo) */
+export const MAX_RENDER_CHARS = 8000;
+
+export type ProviderId =
+  | "aihubmix"
+  | "opencode"
+  | "kimi"
+  | "nvidia"
+  | "openai"
+  | "anthropic"
+  | "gemini"
+  | "deepseek"
+  | "openrouter"
+  | "tokenrouter"
+  | "groq"
+  | "cerebras"
+  | "mistral"
+  | "xai"
+  | "zai"
+  // Capas gratuitas traídas del catálogo libre de modelos gratis
+  // (free-llm-api-resources, revisado el 2026-11-29).
+  | "github-models"
+  | "cloudflare"
+  | "cohere"
+  // Segunda ola del mismo catálogo (2026-11-29): los dos únicos con crédito
+  // MENSUAL recurrente de toda la lista «Free Providers» (Vercel y HuggingFace),
+  // más los dos con crédito de prueba más jugoso (SambaNova y Scaleway).
+  | "huggingface"
+  | "vercel"
+  | "sambanova"
+  | "scaleway"
+  // Tercera ola del mismo catálogo libre (2026-11-29). El repo original ya no
+  // es accesible; la fuente es la tabla plugsky.com/free-llm-api (54
+  // proveedores, corte 2026-11) y el catálogo awesome-free-llm-apis. Together
+  // e Hyperbolic quedan FUERA a propósito: plugsky lista Together como API de
+  // pago con tarjeta y sin capa gratis, y de Hyperbolic dos terceros
+  // discrepan (uno aún le da 1 $ de prueba, otro cuenta que su migración de
+  // octubre de 2026 cerró la entrada a cuentas gratis) — cuando hay duda, no
+  // se promete nada.
+  | "deepinfra"
+  | "novita"
+  | "kluster"
+  | "llm7"
+  // Cuarta ola de los catálogos libres (2026-11-29): nubes con capa gratis
+  // PERMANENTE (ModelScope 2.000 llamadas/día entre todos los modelos,
+  // OVHcloud 2 req/min anónimas sin fecha de fin) y pruebas jugosas
+  // (Alibaba Model Studio 1M de tokens por 90 días, SiliconFlow con 3
+  // modelos completamente gratis). Quedan FUERA a propósito: Pollinations
+  // mató su modo anónimo (ahora exige clave y el crédito va por «Quests»,
+  // verificado el 2026-11-27), Nebius pide tarjeta según plugsky, Puter es
+  // un SDK sin API REST llana, MiniMax solo da 0,50 $ por 7 días y de
+  // Ollama Cloud no hay capa gratis clara.
+  | "modelscope"
+  | "dashscope"
+  | "ovhcloud"
+  | "siliconflow"
+  | "ollama"
+  | "lmstudio"
+  // Runtimes locales compatibles con OpenAI. No son «proveedores» en el
+  // sentido de la nube: no hay cuenta, ni clave, ni cuota. Es tu equipo.
+  | "llamacpp"
+  | "jan"
+  | "vllm"
+  | "mlx"
+  | "llamafile"
+  // Un .gguf que corre DENTRO del navegador (llama.cpp en WebAssembly): ni
+  // servidor, ni clave, ni conexión. Ver gguf-local.ts.
+  | "gguf"
+  // llama.cpp nativo dentro de la APK de Android (android/forja-app): el
+  // mismo motor, compilado para el móvil y servido en 127.0.0.1.
+  | "nativo"
+  // OpenCode corriendo dentro del móvil (app «OpenCode Mobile»): los modelos
+  // gratis de OpenCode SIN clave de API, por el motor oficial. Ver opencode-motor.ts.
+  | "opencode-motor"
+  | "custom";
+
+/** Protocolo de API que habla el proveedor */
+export type ProviderProtocol = "openai" | "anthropic" | "gemini";
+
+export interface ProviderDef {
+  id: ProviderId;
+  name: string;
+  /** descripción corta */
+  tagline: string;
+  protocol: ProviderProtocol;
+  /** URL base por defecto (sin slash final) */
+  baseUrl: string;
+  /** URL para obtener la clave API */
+  keyUrl?: string;
+  /** modelos por defecto sugeridos */
+  defaultModels: string[];
+  /** color de marca para el punto / gradiente */
+  color: string;
+  /** destacar en la lista (AiHubMix) */
+  featured?: boolean;
+  /** conectar directo desde el navegador (por defecto usa proxy del servidor) */
+  directByDefault?: boolean;
+  /** no necesita API key (servidores locales como Ollama o LM Studio) */
+  keyless?: boolean;
+  /** puede funcionar sin clave (se intenta en modo anónimo) pero no lo garantiza: OpenCode Zen */
+  keyOptional?: boolean;
+  /** nota corta bajo el campo de clave / URL */
+  hint?: string;
+  /** documentación */
+  docsUrl?: string;
+}
+
+export interface ProviderConfig {
+  apiKey: string;
+  baseUrl?: string;
+  enabled: boolean;
+  /** modelos disponibles (cacheados del fetch o añadidos manualmente) */
+  models: string[];
+  /** usar proxy del servidor en vez de fetch directo del navegador */
+  useProxy?: boolean;
+}
+
+export interface AppSettings {
+  defaultModelKey: string | null;
+  systemPrompt: string;
+  temperature: number;
+  maxTokens: number | null;
+  stream: boolean;
+  /** enviar historial completo (últimos N mensajes, 0 = todos) */
+  contextWindow: number;
+  sendKeyOnProxy: boolean;
+  /** mostrar únicamente modelos gratis en el selector */
+  onlyFree: boolean;
+  /** modo agente: bucle plan → ejecutar → revisar (estilo Claude Code) */
+  agentMode: boolean;
+  /** Consenso: se pregunta a varios modelos a la vez y uno combina lo mejor */
+  consensus?: boolean;
+  /** iteraciones máximas del bucle del agente */
+  agentMaxLoops: number;
+  /** tema de acento: id de preset o «personalizado» */
+  accent: string;
+  /** color hex del acento personalizado (cuando accent = personalizado) */
+  accentCustom: string;
+  /** leer en voz alta las respuestas automáticamente */
+  autoSpeak: boolean;
+  /** código de acceso del proxy propio (despliegue en Vercel/servidor, opcional) */
+  accessCode: string;
+  /** compresión de contexto (inspirada en RTK/Caveman de OmniRoute) */
+  compression: "off" | "lite" | "standard";
+  /** estilo de salida (output styles de OmniRoute) */
+  outputStyle: "normal" | "conciso" | "detallado";
+  /** la mascota que saluda en el chat y firma el chip de asistente
+   * (ids de mascotas.tsx: «lumen», «tofu», «michi»…) */
+  mascota: string;
+  /** modos de agente activos (ids de agent-modes.ts) */
+  agentModes: string[];
+  /** escudo PII: enmascara datos personales en lo que se envía (100% local) */
+  piiShield: boolean;
+  /** último modelo elegido a mano, para volver a él al apagar Auto */
+  lastManualModelKey: string | null;
+  /** modo ahorro: respuestas al grano y menos contexto por mensaje */
+  ahorro: boolean;
+  /** ventana de contexto de REFERENCIA (tokens) para el HUD del compositor.
+   * No es un dato del proveedor: es el tamaño contra el que el usuario
+   * quiere vigilar la conversación (por defecto 32k, ajustable). */
+  ventanaCtx: number;
+  /** Techo de llamadas a modelos DE PAGO por día natural. `null` = sin techo,
+   * que es una opción legítima para quien sabe lo que hace. Ver `gasto.ts`. */
+  topeLlamadasPago?: number | null;
+  /** Presupuesto en dinero (USD) medido con los tokens del proveedor y el
+   * catálogo de precios: mensual, diario y por tarea. `null` en un campo =
+   * sin ese límite. Al llegar, solo modelos gratis. Ver `presupuesto-dinero.ts`. */
+  presupuestoUsd?: { mensual: number | null; diario: number | null; tarea: number | null };
+  /** Antes de construir una web nueva, enseñar una propuesta de diseño (3
+   * direcciones, secciones y datos) para elegir. Cero tokens. */
+  propuestaDiseno?: boolean;
+  /** Proveedores a los que NO se manda nada, aunque tengan clave puesta.
+   * Corta también los caminos automáticos —failover, panel, ejecutores—, que
+   * son los que eligen por ti. Ver `vetados.ts`. */
+  proveedoresVetados?: import("./types").ProviderId[];
+  /** Qué se le permite hacer al agente, efecto a efecto (ver
+   * `tool-permissions.ts`). Opcional porque los ajustes guardados de
+   * versiones anteriores no lo traen; `normalizarPermisos` rellena. */
+  permisosAgente?: Partial<import("./tool-permissions").PermisosConcedidos>;
+  /** Presupuesto de tokens por rol para el motor de Forja Lab
+   * (diseñador/codificador/revisor → número máximo de tokens). Opcional:
+   * si falta, el motor usa su propio valor por defecto. */
+  maxTokensPorRol?: Record<string, number>;
+  /** Densidad de la interfaz (A7 del backlog de diseño): «cómoda» por
+   * defecto; «compacta» reduce un ~25 % el padding de las burbujas del
+   * chat y de las filas de listas, solo en pantallas ≥768 px. */
+  densidad?: "comoda" | "compacta";
+  /** Temas de usuario guardables (B2): instantánea de acento + modo +
+   * densidad con un nombre puesto a mano. Máximo MAX_TEMAS_GUARDADOS. */
+  temasGuardados?: TemaGuardado[];
+  /** Modo de contraste (B3): «alta» sube los contrastes a nivel AAA con
+   * overrides concretos sobre los tokens. Respeta claro y oscuro. */
+  contraste?: "normal" | "alta";
+  /** Idioma del «shell» visible (B4): diccionario ES/EN de `idioma.ts`.
+   * Por defecto «es»; el contenido del chat habla el idioma del modelo. */
+  idioma?: "es" | "en";
+}
+
+/** Tema de usuario guardable: lo mínimo para reconstruir el ambiente.
+ * `acento` guarda el id del preset, o el hex directo si era personalizado
+ * (así «aplicar» no depende de que el hex custom actual haya cambiado). */
+export interface TemaGuardado {
+  id: string;
+  nombre: string;
+  acento: string;
+  modoTema?: "claro" | "oscuro" | "sistema";
+  densidad?: "comoda" | "compacta";
+}
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  defaultModelKey: null,
+  systemPrompt:
+    "Eres Forja IA, un asistente útil, preciso y directo. Responde en el idioma del usuario y usa markdown cuando mejore la legibilidad.",
+  temperature: 0.7,
+  maxTokens: null,
+  stream: true,
+  contextWindow: 40,
+  sendKeyOnProxy: true,
+  onlyFree: true,
+  agentMode: false,
+  consensus: false,
+  agentMaxLoops: 3,
+  accent: "naranja",
+  accentCustom: "#f97316",
+  autoSpeak: false,
+  accessCode: "",
+  compression: "off",
+  outputStyle: "normal",
+  mascota: "lumen",
+  ahorro: false,
+  agentModes: [],
+  piiShield: true,
+  lastManualModelKey: null,
+  ventanaCtx: 32000,
+  // Encendido de fábrica: apagado no protege a quien no sabe que existe, que
+  // es justo quien se lleva el susto en la factura.
+  topeLlamadasPago: 200,
+  // Los límites del Plan Maestro 2026 §58: gastar dinero es siempre una
+  // decisión, así que de fábrica hay techo.
+  presupuestoUsd: { mensual: 5, diario: 1, tarea: 0.5 },
+  // Design First (§4): se ve y se elige antes de gastar en construir.
+  propuestaDiseno: true,
+  proveedoresVetados: [],
+  // Todo concedido de salida: ver el porqué en `PERMISOS_POR_DEFECTO`.
+  permisosAgente: { lee_proyecto: true, escribe_proyecto: true, ejecuta: true, red: true },
+};
+
+/** Pseudo-modelo «Auto»: elige el mejor gratis para la tarea (web, código,
+ * escritura…) y, si se acaba la cuota, salta al siguiente. */
+export const AUTO_MODEL_KEY = "auto::auto";
+export function isAutoKey(key: string | null | undefined): boolean {
+  return key === AUTO_MODEL_KEY;
+}
+
+/** Pseudo-modelo «FORJA WEB»: el sistema completo para construir webs con lo
+ * que el usuario ya tiene indexado en su Knowledge Base (Cerebro + Knowledge
+ * Base + Research + Diseño + Código + QA). Igual que Auto, elige el mejor
+ * modelo gratis disponible (siempre para la tarea «web»), pero además fuerza
+ * el modo agente y el catálogo de herramientas aunque estén apagados en
+ * Ajustes — seleccionarlo YA es la señal de que se quiere el sistema
+ * completo, no un interruptor aparte que haya que recordar encender. */
+export const FORJA_WEB_MODEL_KEY = "forja::web";
+export function isForjaWebKey(key: string | null | undefined): boolean {
+  return key === FORJA_WEB_MODEL_KEY;
+}
+
+/** El primer candidato que no sea un pseudo-modelo (Auto o FORJA WEB). Sirve
+ * para volver al modelo manual al apagar cualquiera de los dos. */
+export function pickManualModel(
+  ...candidates: Array<string | null | undefined>
+): string | null {
+  for (const k of candidates) {
+    if (k && !isAutoKey(k) && !isForjaWebKey(k)) return k;
+  }
+  return null;
+}
+
+/** Voz de lectura en curso (global para poder cancelarla desde cualquier mensaje) */
+export const speechState = { msgId: null as string | null };
+
+/** Clave compuesta providerId::modelId */
+export type ModelKey = string;
+
+export function splitModelKey(key: string): { providerId: ProviderId; modelId: string } | null {
+  const idx = key.indexOf("::");
+  if (idx < 0) return null;
+  return { providerId: key.slice(0, idx) as ProviderId, modelId: key.slice(idx + 2) };
+}
+
+export function makeModelKey(providerId: ProviderId, modelId: string): ModelKey {
+  return `${providerId}::${modelId}`;
+}

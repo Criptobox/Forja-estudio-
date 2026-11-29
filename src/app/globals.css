@@ -1,0 +1,1938 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-forja-acento: var(--forja-acento);
+  --color-forja-secundario: var(--forja-secundario);
+  --color-forja-terciario: var(--forja-terciario);
+  --color-forja-tinta: var(--forja-tinta);
+  --color-forja-enlace: var(--forja-enlace);
+}
+
+:root {
+  /* v4.74.0 (pulido visual): el navegador pinta scrollbars, selects y la
+   * autofill según el esquema del tema — antes el control nativo salía claro
+   * en oscuro. */
+  color-scheme: light;
+  --radius: 0.75rem;
+  /* Acentos Forja — el naranja del yunque es el acento por defecto */
+  --forja-acento: #f97316;
+  --forja-secundario: #f59e0b;
+  --forja-terciario: #ef4444;
+  /* Tema claro */
+  --background: #f1ede7;
+  --foreground: #1c1712;
+  --card: #ffffff;
+  --card-foreground: #1c1712;
+  --popover: #ffffff;
+  --popover-foreground: #1c1712;
+  --primary: #f97316;
+  /* v4.71.3 (auditoría): el texto sobre el primario era blanco (2.80:1 sobre
+   * #f97316, por debajo del 4.5:1 AA). Ahora tinta casi negra — la MISMA que
+   * ya usaba el tema oscuro — que pasa AA sobre el primario de los SEIS
+   * acentos (4.55:1 violeta, 6.87:1 naranja). Igual para la barra lateral. */
+  --primary-foreground: oklch(0.13 0.02 285);
+  /* Texto sobre fondos vivos (gradiente de marca): misma tinta. En claro y
+   * en oscuro pasa AA sobre el gradiente de cada acento. */
+  --forja-tinta: oklch(0.13 0.02 285);
+  /* Enlace legible en claro: el secundario puro (#f59e0b) daba 1.84:1 sobre
+   * #f1ede7. Mezclado 50% hacia el foreground pasa AA en los 6 acentos
+   * (4.94–7.72:1). En oscuro el secundario puro ya pasaba (4.91–10.75:1). */
+  --forja-enlace: color-mix(in oklab, var(--forja-secundario) 50%, var(--foreground));
+  --secondary: #efe9e0;
+  --secondary-foreground: #1c1712;
+  --muted: #efe9e0;
+  --muted-foreground: #6a6055;
+  --accent: #f8f4ee;
+  --accent-foreground: #1c1712;
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #e2d9cd;
+  --input: #e2d9cd;
+  --ring: #f97316;
+  --sidebar: #f8f4ee;
+  --sidebar-foreground: #1c1712;
+  --sidebar-primary: #f97316;
+  --sidebar-primary-foreground: oklch(0.13 0.02 285);
+  --sidebar-accent: #efe9e0;
+  --sidebar-accent-foreground: #1c1712;
+  --sidebar-border: #e2d9cd;
+  --sidebar-ring: #f97316;
+}
+
+.dark {
+  color-scheme: dark;
+  /* Tema oscuro premium (obsidiana) */
+  --background: #0b0d12;
+  --foreground: #f4f1ed;
+  --card: #1a1e29;
+  --card-foreground: #f4f1ed;
+  --popover: #1a1e29;
+  --popover-foreground: #f4f1ed;
+  --primary: #f97316;
+  --primary-foreground: oklch(0.13 0.02 285);
+  /* Enlace en oscuro: el secundario puro ya pasa AA sobre #0b0d12
+   * (4.91–10.75:1 según acento) — no hace falta la mezcla del claro. */
+  --forja-enlace: var(--forja-secundario);
+  --secondary: #222736;
+  --secondary-foreground: #f4f1ed;
+  --muted: #222736;
+  --muted-foreground: #9ba2b2;
+  --accent: #222736;
+  --accent-foreground: #f4f1ed;
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.97 0 0);
+  --border: #292f3d;
+  --input: #292f3d;
+  --ring: #f97316;
+  --sidebar: #12151e;
+  --sidebar-foreground: #f4f1ed;
+  --sidebar-primary: #f97316;
+  --sidebar-primary-foreground: oklch(0.13 0.02 285);
+  --sidebar-accent: #222736;
+  --sidebar-accent-foreground: #f4f1ed;
+  --sidebar-border: #292f3d;
+  --sidebar-ring: #f97316;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+    overflow: hidden;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--forja-acento) 35%, transparent);
+  }
+}
+
+/* ===== Temas de acento (Forja) — ganan a :root y .dark ===== */
+html[data-accent="violeta"] {
+  --forja-acento: #8b5cf6;
+  --forja-secundario: #22d3ee;
+  --forja-terciario: #f472b6;
+  --primary: #8b5cf6;
+  --ring: #8b5cf6;
+  --sidebar-primary: #8b5cf6;
+  --sidebar-ring: #8b5cf6;
+}
+html[data-accent="esmeralda"] {
+  --forja-acento: #10b981;
+  --forja-secundario: #2dd4bf;
+  --forja-terciario: #a3e635;
+  --primary: #10b981;
+  --ring: #10b981;
+  --sidebar-primary: #10b981;
+  --sidebar-ring: #10b981;
+}
+html[data-accent="ambar"] {
+  --forja-acento: #f59e0b;
+  --forja-secundario: #f97316;
+  --forja-terciario: #facc15;
+  --primary: #f59e0b;
+  --ring: #f59e0b;
+  --sidebar-primary: #f59e0b;
+  --sidebar-ring: #f59e0b;
+}
+html[data-accent="rosa"] {
+  --forja-acento: #ec4899;
+  --forja-secundario: #a855f7;
+  --forja-terciario: #fb7185;
+  --primary: #ec4899;
+  --ring: #ec4899;
+  --sidebar-primary: #ec4899;
+  --sidebar-ring: #ec4899;
+}
+html[data-accent="cian"] {
+  --forja-acento: #06b6d4;
+  --forja-secundario: #2dd4bf;
+  --forja-terciario: #67e8f9;
+  --primary: #06b6d4;
+  --ring: #06b6d4;
+  --sidebar-primary: #06b6d4;
+  --sidebar-ring: #06b6d4;
+}
+html[data-accent="naranja"] {
+  --forja-acento: #f97316;
+  --forja-secundario: #f59e0b;
+  --forja-terciario: #ef4444;
+  --primary: #f97316;
+  --ring: #f97316;
+  --sidebar-primary: #f97316;
+  --sidebar-ring: #f97316;
+}
+
+/* ——— Biblioteca ampliada (v4.75.0): paletas aportadas por el usuario.
+ * El secundario/terciario es literal de su paleta cuando tiene un segundo
+ * tono vivo; si no, se derivó con la misma fórmula que customTriad(). ——— */
+html[data-accent="rojo"] {
+  --forja-acento: #eb0d28;
+  --forja-secundario: #f3932d;
+  --forja-terciario: #fa2ed6;
+  --primary: #eb0d28;
+  --ring: #eb0d28;
+  --sidebar-primary: #eb0d28;
+  --sidebar-ring: #eb0d28;
+}
+html[data-accent="carmin"] {
+  --forja-acento: #c0004c;
+  --forja-secundario: #e93700;
+  --forja-terciario: #ea29ff;
+  --primary: #c0004c;
+  --ring: #c0004c;
+  --sidebar-primary: #c0004c;
+  --sidebar-ring: #c0004c;
+}
+html[data-accent="frambuesa"] {
+  --forja-acento: #c63c68;
+  --forja-secundario: #ec7397;
+  --forja-terciario: #d353d5;
+  --primary: #c63c68;
+  --ring: #c63c68;
+  --sidebar-primary: #c63c68;
+  --sidebar-ring: #c63c68;
+}
+html[data-accent="orquidea"] {
+  --forja-acento: #c83693;
+  --forja-secundario: #ff8f72;
+  --forja-terciario: #aa50d8;
+  --primary: #c83693;
+  --ring: #c83693;
+  --sidebar-primary: #c83693;
+  --sidebar-ring: #c83693;
+}
+html[data-accent="malva"] {
+  --forja-acento: #854f6c;
+  --forja-secundario: #dfb6b2;
+  --forja-terciario: #a672b6;
+  --primary: #854f6c;
+  --ring: #854f6c;
+  --sidebar-primary: #854f6c;
+  --sidebar-ring: #854f6c;
+}
+html[data-accent="terracota"] {
+  --forja-acento: #ad6451;
+  --forja-secundario: #ddaa43;
+  --forja-terciario: #c16793;
+  --primary: #ad6451;
+  --ring: #ad6451;
+  --sidebar-primary: #ad6451;
+  --sidebar-ring: #ad6451;
+}
+html[data-accent="caramelo"] {
+  --forja-acento: #b78442;
+  --forja-secundario: #b9d34f;
+  --forja-terciario: #cd5b6b;
+  --primary: #b78442;
+  --ring: #b78442;
+  --sidebar-primary: #b78442;
+  --sidebar-ring: #b78442;
+}
+html[data-accent="bordo"] {
+  --forja-acento: #6c1b1e;
+  --forja-secundario: #f5dabf;
+  --forja-terciario: #db4db5;
+  --primary: #6c1b1e;
+  --ring: #6c1b1e;
+  --sidebar-primary: #6c1b1e;
+  --sidebar-ring: #6c1b1e;
+}
+html[data-accent="nogal"] {
+  --forja-acento: #6b5d4b;
+  --forja-secundario: #8c7d68;
+  --forja-terciario: #ad7b82;
+  --primary: #6b5d4b;
+  --ring: #6b5d4b;
+  --sidebar-primary: #6b5d4b;
+  --sidebar-ring: #6b5d4b;
+}
+html[data-accent="amarillo"] {
+  --forja-acento: #f5c518;
+  --forja-secundario: #aaf73f;
+  --forja-terciario: #fd3d2b;
+  --primary: #f5c518;
+  --ring: #f5c518;
+  --sidebar-primary: #f5c518;
+  --sidebar-ring: #f5c518;
+}
+html[data-accent="oliva"] {
+  --forja-acento: #7b7f56;
+  --forja-secundario: #5ccb33;
+  --forja-terciario: #af8e79;
+  --primary: #7b7f56;
+  --ring: #7b7f56;
+  --sidebar-primary: #7b7f56;
+  --sidebar-ring: #7b7f56;
+}
+html[data-accent="lima"] {
+  --forja-acento: #7bc64b;
+  --forja-secundario: #c2d940;
+  --forja-terciario: #d2c756;
+  --primary: #7bc64b;
+  --ring: #7bc64b;
+  --sidebar-primary: #7bc64b;
+  --sidebar-ring: #7bc64b;
+}
+html[data-accent="salvia"] {
+  --forja-acento: #477f5a;
+  --forja-secundario: #aec38d;
+  --forja-terciario: #8ab96f;
+  --primary: #477f5a;
+  --ring: #477f5a;
+  --sidebar-primary: #477f5a;
+  --sidebar-ring: #477f5a;
+}
+html[data-accent="pino"] {
+  --forja-acento: #286a5a;
+  --forja-secundario: #7ab89f;
+  --forja-terciario: #5dcb63;
+  --primary: #286a5a;
+  --ring: #286a5a;
+  --sidebar-primary: #286a5a;
+  --sidebar-ring: #286a5a;
+}
+html[data-accent="turquesa"] {
+  --forja-acento: #3ab0a5;
+  --forja-secundario: #4384d0;
+  --forja-terciario: #57d070;
+  --primary: #3ab0a5;
+  --ring: #3ab0a5;
+  --sidebar-primary: #3ab0a5;
+  --sidebar-ring: #3ab0a5;
+}
+html[data-accent="laguna"] {
+  --forja-acento: #148ba6;
+  --forja-secundario: #99f6e4;
+  --forja-terciario: #39ee91;
+  --primary: #148ba6;
+  --ring: #148ba6;
+  --sidebar-primary: #148ba6;
+  --sidebar-ring: #148ba6;
+}
+html[data-accent="pizarra"] {
+  --forja-acento: #57707a;
+  --forja-secundario: #989daa;
+  --forja-terciario: #7cac98;
+  --primary: #57707a;
+  --ring: #57707a;
+  --sidebar-primary: #57707a;
+  --sidebar-ring: #57707a;
+}
+html[data-accent="acero"] {
+  --forja-acento: #1c393f;
+  --forja-secundario: #f7e5d5;
+  --forja-terciario: #64c491;
+  --primary: #1c393f;
+  --ring: #1c393f;
+  --sidebar-primary: #1c393f;
+  --sidebar-ring: #1c393f;
+}
+html[data-accent="medianoche"] {
+  --forja-acento: #252c47;
+  --forja-secundario: #441e77;
+  --forja-terciario: #6cb4bc;
+  --primary: #252c47;
+  --ring: #252c47;
+  --sidebar-primary: #252c47;
+  --sidebar-ring: #252c47;
+}
+html[data-accent="cobalto"] {
+  --forja-acento: #2563eb;
+  --forja-secundario: #60a5fa;
+  --forja-terciario: #34f3f1;
+  --primary: #2563eb;
+  --ring: #2563eb;
+  --sidebar-primary: #2563eb;
+  --sidebar-ring: #2563eb;
+}
+html[data-accent="indigo"] {
+  --forja-acento: #5b49ff;
+  --forja-secundario: #a78bfa;
+  --forja-terciario: #53baff;
+  --primary: #5b49ff;
+  --ring: #5b49ff;
+  --sidebar-primary: #5b49ff;
+  --sidebar-ring: #5b49ff;
+}
+html[data-accent="neon"] {
+  --forja-acento: #a835eb;
+  --forja-secundario: #87c820;
+  --forja-terciario: #3845f2;
+  --primary: #a835eb;
+  --ring: #a835eb;
+  --sidebar-primary: #a835eb;
+  --sidebar-ring: #a835eb;
+}
+html[data-accent="grafito"] {
+  --forja-acento: #666666;
+  --forja-secundario: #a1a1aa;
+  --forja-terciario: #52525b;
+  --primary: #666666;
+  --ring: #666666;
+  --sidebar-primary: #666666;
+  --sidebar-ring: #666666;
+}
+html[data-accent="algodon"] {
+  --forja-acento: #f7cbca;
+  --forja-secundario: #d5e5e5;
+  --forja-terciario: #ddd3d3;
+  --primary: #f7cbca;
+  --ring: #f7cbca;
+  --sidebar-primary: #f7cbca;
+  --sidebar-ring: #f7cbca;
+}
+
+/* ===== Modo de contraste alto (función nueva B3) =====
+ * Tercer modo accesible: sube los contrastes a nivel AAA con overrides
+ * CONCRETOS de tokens — no un repaint masivo de selectores. Respeta claro
+ * y oscuro (los valores van por pareja de temas). Ratios medidos con las
+ * funciones de `src/lib/design-tokens.ts`, no a ojo:
+ *   claro  muted-foreground #52493f sobre #f1ede7 = 7.55:1 (AAA 7:1)
+ *   oscuro muted-foreground #a8b0c0 sobre #0b0d12 = 8.92:1 (AAA)
+ *   claro  border #94886f sobre #f1ede7 = 3.00:1 (AA 1.4.11, componentes)
+ *   oscuro border #636d86 sobre #0b0d12 = 3.76:1 (AA 1.4.11)
+ * El foco pasa a 3 px para que se encuentre sin buscar. */
+html[data-contraste="alta"] {
+  --muted-foreground: #52493f;
+  --border: #94886f;
+  --input: #94886f;
+}
+html.dark[data-contraste="alta"] {
+  --muted-foreground: #a8b0c0;
+  --border: #636d86;
+  --input: #636d86;
+}
+/* Anillo de foco más grueso: 3 px con el mismo acento vivo. Especificidad
+ * por atributo: gana a la regla global sin pisar focos propios de cada
+ * componente (los círculos del compositor, por ejemplo). */
+html[data-contraste="alta"] :where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-width: 3px;
+  outline-offset: 2px;
+}
+
+/* ===== Scrollbars finos ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--foreground) 16%, transparent);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== Foco visible unificado (v4.74.0, pulido visual) =====
+ * El teclado siempre recibe un anillo del acento vivo, en TODOS los
+ * controles; el clic no lo ve (:focus-visible). Con :where() la regla pesa
+ * cero: quien ya definió su propio foco lo conserva sin peleas
+ * de especificidad, y un componente con outline-none deliberado también
+ * puede seguir ganando. Offset de 2px para que el anillo no se funda con
+ * el borde del control. */
+:where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--forja-acento) 80%, transparent);
+  outline-offset: 2px;
+}
+
+/* ===== Foco del compositor (v4.93.0, «rectángulo naranja que se ve mal») =====
+ * Historia: v4.74 puso un anillo del acento en TODO lo enfocable y el textarea
+ * del compositor lo enseñaba como un rectángulo naranja duro dentro de la
+ * tarjeta; v4.92 lo cambió por un borde tintado del acento + halo, pero como la
+ * caja se auto-enfoca al entrar al chat, el tinte naranja quedaba pintado
+ * PERMANENTE y el usuario seguía viendo su rectángulo naranja (v4.92 medido:
+ * el borde accent 30 % estaba activo sin tocar nada). Ahora el foco del
+ * compositor es NEUTRO: nada del acento — la tarjeta levanta el borde y una
+ * sombra suave del propio tinta, y el cursor parpadeante basta como indicador.
+ * El anillo global del acento sigue en todos los demás controles. */
+.forja-compositor-card :is(textarea, input):focus-visible {
+  outline: none;
+}
+.forja-compositor-card:focus-within {
+  border-color: color-mix(in oklab, var(--foreground) 24%, transparent);
+}
+
+/* ===== Transición suave al cambiar de acento (idea 8 del backlog) =====
+ * Al conmutar data-accent los colores saltaban en seco. Solo se suavizan
+ * las propiedades que pintan el cambio (color, fondo, borde, sombra) y
+ * solo sobre piezas clave: el cuerpo, las cápsulas de cabecera y pestañas,
+ * las burbujas y los botones. Las utilidades transition-* de Tailwind que
+ * ya tienen algunos controles no se tocan: esta regla vive fuera de capa,
+ * así que la gana solo donde no había ninguna (y .lift-card, que también
+ * es no-capa y viene después, sigue mandando en sus tarjetas).
+ * El cambio de claro/oscuro NO se anima: next-themes ya inyecta su
+ * «transitions off» puntual para ese caso y aquí no se pisa. */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .glass,
+  .glass-msg,
+  .tint-user,
+  .forja-cabecera,
+  .chispa-bocadillo {
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: 0.25s;
+    transition-timing-function: ease;
+  }
+  /* En los botones se conservan también transform y opacity, para no
+     secar el bote al pulsar ni el apagado de un disabled. */
+  button {
+    transition-property: background-color, color, border-color, box-shadow, transform, opacity;
+    transition-duration: 0.25s;
+    transition-timing-function: ease;
+  }
+}
+
+/* ===== Jerarquía tipográfica de los diálogos (idea 9 del backlog) =====
+ * UNA escala de tres peldaños para todos los diálogos (Ajustes, Skills,
+ * Bóveda, Radar…): título del diálogo, título de sección y cuerpo.
+ * Colores siempre por token, nunca hex. Fuera de capa a propósito: gana a
+ * los text-base/text-lg/text-xs que traigan los componentes sin editarlos. */
+.dialogo-titulo {
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+.dialogo-seccion {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.dialogo-cuerpo {
+  font-size: 0.78125rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+/* ===== Densidad conmutable (idea 7 del backlog) =====
+ * Token único: 1 = «cómoda» (por defecto), 0.75 = «compacta». La clase
+ * `densidad-compacta` la pone en <html> el ThemeProvider (theme-provider.tsx)
+ * leyendo el store; el padding efectivo es el de siempre multiplicado por
+ * el token. SOLO en pantallas ≥768 px: en móvil el espacio ya es tan justo
+ * que compactar quita aire de lectura sin ganar nada. */
+:root {
+  --densidad: 1;
+}
+@media (min-width: 768px) {
+  html.densidad-compacta {
+    --densidad: 0.75;
+  }
+  /* Burbujas del chat (py-3/px-4 de siempre, un 25 % menos) */
+  html.densidad-compacta .glass-msg,
+  html.densidad-compacta .tint-user {
+    padding-block: calc(12px * var(--densidad));
+    padding-inline: calc(16px * var(--densidad));
+  }
+  /* Filas de listas marcadas con .fila-densa (px-3 py-2 de siempre) */
+  html.densidad-compacta .fila-densa {
+    padding-block: calc(8px * var(--densidad));
+    padding-inline: calc(12px * var(--densidad));
+  }
+  /* Filas más apretadas (px-2.5 py-1.5: lista de conversaciones) */
+  html.densidad-compacta .fila-densa-ajustada {
+    padding-block: calc(6px * var(--densidad));
+    padding-inline: calc(10px * var(--densidad));
+  }
+}
+
+/* ===== Entrada escalonada del canvas del Estudio (idea 12 del backlog) =====
+ * La utilidad `panel-in` existe desde v3.x; aquí se reusa con retardo por
+ * pieza vía --estudio-retardo (0/60/120/180 ms). `backwards` mantiene la
+ * pieza en el fotograma inicial (oculta) durante su retardo, para que la
+ * cascada se lea sin destello. Con reduced-motion no se aplica nada: la
+ * media quiera ya lo apaga entera, y además el bloque `reduce` de más
+ * abajo fuerza `animation: none` a .panel-in por si se usara a secas. */
+@media (prefers-reduced-motion: no-preference) {
+  .estudio-entrada {
+    animation: panel-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--estudio-retardo, 0ms);
+  }
+}
+
+/* ===== Utilidades Forja ===== */
+@layer utilities {
+  .forja-gradient-text {
+    background: linear-gradient(120deg, var(--forja-acento), var(--forja-secundario) 55%, var(--forja-terciario));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .forja-gradient-bg {
+    background: linear-gradient(120deg, var(--forja-acento), var(--forja-secundario) 55%, var(--forja-terciario));
+  }
+  .glass {
+    /* v3.33 (D1, PLAN-V7): el glass del mockup — más blur, un pelín más
+     * translúcido y una línea de luz superior que da el volumen de "panel
+     * de cristal". Solo estética: el layout y los colores base no cambian. */
+    background: color-mix(in oklab, var(--card) 66%, transparent);
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 7%, transparent);
+  }
+  /* Burbujas del chat con el mismo lenguaje: la del asistente gana un
+   * cristal sutil y la del usuario un lavado violeta de marca. Se aplica
+   * por clase y no por componente para que el markdown de dentro no se
+   * toque. */
+  .glass-msg {
+    background: color-mix(in oklab, var(--card) 72%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .tint-user {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--forja-acento) 14%, var(--card)),
+      color-mix(in oklab, var(--forja-secundario) 7%, var(--card))
+    );
+  }
+  .glow-accent {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--forja-acento) 25%, transparent),
+      0 8px 40px -8px color-mix(in oklab, var(--forja-acento) 45%, transparent);
+  }
+  /* v4.74.0 (pulido visual): las sombras de los botones de marca y de la
+   * burbuja del usuario eran violeta fijo (shadow-violet-500/…) de cuando el
+   * acento no era conmutable: con esmeralda o ámbar elegido, la luz de debajo
+   * contaba otra historia. Ahora la sombra es del acento vivo del tema. */
+  .sombra-acento {
+    box-shadow:
+      0 6px 20px -8px color-mix(in oklab, var(--forja-acento) 55%, transparent),
+      0 2px 6px -2px rgb(0 0 0 / 0.18);
+  }
+  .sombra-acento-suave {
+    box-shadow: 0 8px 24px -12px color-mix(in oklab, var(--forja-acento) 30%, transparent);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ===== Fondo aurora sutil ===== */
+/* v3.32: la capa existe desde hace versiones pero nadie la renderizaba
+ * (estaba escrita y huérfana). Ahora vive en layout.tsx, lleva una
+ * tercera capa rosa de marca y sigue apagándose con reduced-motion.
+ * Idea 6 del backlog (pulido): las tres capas se mezclan ~20 % con el
+ * acento vivo, así que al cambiar de acento el ambiente ENTERO cambia
+ * de humor, no solo los botones. El efecto es estático (solo anima el
+ * desplazamiento lento, que reduced-motion ya apaga más abajo). */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before,
+.aurora::after,
+.aurora i {
+  content: "";
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.09;
+}
+.aurora i {
+  /* tercera capa: rosa, al centro-derecha, la más lenta de todas */
+  background: radial-gradient(circle, color-mix(in oklab, var(--forja-terciario) 80%, var(--forja-acento) 20%), transparent 65%);
+  top: 30%;
+  left: 45%;
+  width: 40vmax;
+  height: 40vmax;
+  opacity: 0.06;
+  animation: drift 38s ease-in-out infinite alternate;
+}
+.aurora::before {
+  /* primera capa: el acento vivo (mezclado consigo mismo, queda igual:
+   * la fórmula se escribe completa para que el rito sea uniforme) */
+  background: radial-gradient(circle, color-mix(in oklab, var(--forja-acento) 80%, var(--forja-acento) 20%), transparent 65%);
+  top: -25vmax;
+  left: -15vmax;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.aurora::after {
+  /* segunda capa: el secundario tirando hacia el acento */
+  background: radial-gradient(circle, color-mix(in oklab, var(--forja-secundario) 80%, var(--forja-acento) 20%), transparent 65%);
+  bottom: -30vmax;
+  right: -18vmax;
+  animation: drift 32s ease-in-out infinite alternate-reverse;
+}
+:root:not(.dark) .aurora::before,
+:root:not(.dark) .aurora::after,
+:root:not(.dark) .aurora i {
+  opacity: 0.07;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6vmax, 4vmax, 0) scale(1.15); }
+}
+
+/* ===== Markdown / chat ===== */
+.forja-md {
+  line-height: 1.7;
+  word-break: break-word;
+}
+.forja-md > *:first-child { margin-top: 0 !important; }
+.forja-md > *:last-child { margin-bottom: 0 !important; }
+.forja-md p { margin: 0.6em 0; }
+.forja-md h1, .forja-md h2, .forja-md h3, .forja-md h4 {
+  font-weight: 650;
+  margin: 1.1em 0 0.45em;
+  line-height: 1.3;
+}
+.forja-md h1 { font-size: 1.35em; }
+.forja-md h2 { font-size: 1.22em; }
+.forja-md h3 { font-size: 1.1em; }
+.forja-md ul, .forja-md ol { margin: 0.5em 0; padding-left: 1.4em; }
+.forja-md ul { list-style: disc; }
+.forja-md ol { list-style: decimal; }
+.forja-md li { margin: 0.25em 0; }
+.forja-md li > p { margin: 0.15em 0; }
+.forja-md a {
+  color: var(--forja-enlace);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.forja-md blockquote {
+  border-left: 3px solid color-mix(in oklab, var(--forja-acento) 60%, transparent);
+  padding: 0.15em 0 0.15em 0.9em;
+  margin: 0.7em 0;
+  color: var(--muted-foreground);
+}
+.forja-md code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: color-mix(in oklab, var(--forja-acento) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--forja-acento) 22%, transparent);
+  padding: 0.1em 0.38em;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+.forja-md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  font-size: 0.92em;
+  display: block;
+  overflow-x: auto;
+}
+.forja-md th, .forja-md td {
+  border: 1px solid var(--border);
+  padding: 0.45em 0.7em;
+  text-align: left;
+}
+.forja-md th {
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
+  font-weight: 600;
+}
+.forja-md hr { border-color: var(--border); margin: 1.2em 0; }
+.forja-md pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  /* v3.34.3: pre-wrap en vez de overflow-x auto — las líneas largas se
+   * envuelven dentro del bloque en vez de sacar scroll horizontal. El
+   * inline style del componente CodeBlock refuerza esto por si este
+   * selector se pierde en alguna refactorización. */
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.845rem;
+  line-height: 1.65;
+}
+
+/* highlight.js envuelve cada token en un <span> inline que por defecto
+ * no rompe líneas. Esto fuerza a los tokens a romper como el resto del
+ * texto, para que una string larga o un nombre de variable largo se
+ * vean enteros dentro del bloque sin scroll horizontal. */
+.forja-md pre span[class^="hljs"],
+.forja-md pre span[class*=" hljs"],
+.forja-md pre code span,
+.forja-md pre code {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Cursor de escritura */
+.stream-cursor::after {
+  content: "▍";
+  display: inline-block;
+  color: var(--forja-secundario);
+  animation: blink 1s steps(2, start) infinite;
+  margin-left: 1px;
+}
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+/* Aparición suave de mensajes */
+.msg-in {
+  animation: msg-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Pulso del logo al generar */
+.generating {
+  animation: pulse-ring 1.6s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* Controles que solo aparecen al pasar el ratón por encima.
+ *
+ * En una pantalla táctil no existe ese «por encima»: sin esto quedan a
+ * opacity 0, invisibles, y no hay manera de borrar una conversación, copiar un
+ * mensaje o quitar un modelo desde el móvil. Marca `.touch-actions` cualquier
+ * control que se esconda con `opacity-0 group-hover:opacity-100`. */
+@media (hover: none) {
+  .touch-actions {
+    opacity: 1 !important;
+  }
+}
+
+/* ===== Micro-animaciones ===== */
+
+/* Entrada escalonada del empty state: los bloques van apareciendo en cascada
+ * en vez de plantarse todos de golpe. El retardo lo pone cada elemento con
+ * --stagger (índice), así no hace falta una clase por posición. */
+.stagger-in {
+  opacity: 0;
+  animation: stagger-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 70ms);
+}
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Tarjetas de sugerencia: se elevan al pasar por encima. */
+.lift-card {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+@media (hover: hover) {
+  .lift-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 24px -12px color-mix(in oklab, var(--forja-acento) 55%, transparent),
+      0 2px 8px -4px rgb(0 0 0 / 0.12);
+  }
+}
+.lift-card:active {
+  transform: translateY(0);
+}
+
+/* Paneles (vista previa, hojas laterales): entran deslizando en lugar de
+ * aparecer cortados de golpe al abrir el split. */
+.panel-in {
+  animation: panel-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(14px) scale(0.995); }
+  to { opacity: 1; transform: none; }
+}
+
+/* v4.71.3 (auditoría, código muerto): .skeleton-shimmer y @keyframes shimmer
+ * se eliminaron — estaban definidos aquí y ningún componente los usaba (la
+ * auditoría lo detectó: cada pantalla monta su propio indicador). */
+
+/* «Generando…» del bucle del agente (v3.16): puntos animados tras el
+ * spinner. Respeta prefers-reduced-motion (más abajo). */
+.stream-dots::after {
+  content: "…";
+  display: inline-block;
+  margin-left: 1px;
+  animation: dots-pulse 1.4s ease-in-out infinite;
+  letter-spacing: 1px;
+}
+@keyframes dots-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* Panel del modo agente (v3.16): medio color del tema (fondo oscuro con
+ * acento púrpura visible), pestañas con la activa en púrpura sólido. La
+ * clase `.agent-trace-v316` la usa `AgentTraceView` para no colisionar
+ * con estilos heredados de versiones anteriores.
+ *
+ * El fondo es un degradado diagonal con dos paradas del acento del tema
+ * (púrpura y cyan) sobre el fondo de la burbuja, más visible que el
+ * sutil anterior. */
+.agent-trace-v316 {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--forja-acento) 14%, transparent),
+      color-mix(in oklab, var(--forja-secundario) 10%, transparent) 60%,
+      color-mix(in oklab, var(--forja-acento) 8%, transparent)
+    );
+  border: 1px solid color-mix(in oklab, var(--forja-acento) 25%, transparent);
+  border-radius: 14px;
+  padding: 10px;
+}
+.agent-trace-v316 .agent-trace-header {
+  /* la cabecera (logo + "Bucle del agente" + spinner) hereda el fondo */
+  padding: 2px 4px 6px;
+}
+
+/* ============================================================
+   Forja State Loader — estados animados del yunque.
+   Portado 1:1 desde los mockups de marca (mismas coordenadas, mismos
+   tiempos, mismos colores); solo las clases llevan el prefijo `fj-`
+   para no chocar con nada del resto de la app. Ver
+   `src/components/forja/forja-state-loader.tsx`.
+   ============================================================ */
+:root {
+  --fj-halo: #FB8A3C;
+  --fj-mint: #22C55E;
+  --fj-steel: #6CC4FF;
+}
+
+.fj-loader {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.fj-logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 8px 24px rgba(251, 138, 60, 0.25));
+}
+.fj-logo svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fj-cara, .fj-cuerpo, .fj-base { transform-origin: center; }
+.fj-spark { transform-origin: 189px 45px; transform-box: fill-box; }
+
+/* 01 · creando */
+.fj-v-creando .fj-spark {
+  animation: fjSparkGrow 2.4s ease-in-out infinite;
+}
+@keyframes fjSparkGrow {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50%      { transform: scale(2.2) rotate(45deg); opacity: 1; }
+}
+.fj-v-creando .fj-cara {
+  animation: fjCaraPulse 2.4s ease-in-out infinite;
+}
+@keyframes fjCaraPulse {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1px); }
+}
+.fj-v-creando.fj-loader::after {
+  content: "";
+  position: absolute;
+  inset: 30% 25% auto 25%;
+  height: 40%;
+  background: radial-gradient(circle, var(--fj-halo) 0%, transparent 70%);
+  opacity: 0.18;
+  animation: fjHaloPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: 50%;
+}
+@keyframes fjHaloPulse {
+  0%, 100% { opacity: 0.12; transform: scale(0.95); }
+  50%      { opacity: 0.28; transform: scale(1.05); }
+}
+
+/* 02 · pensando */
+.fj-v-pensando .fj-logo {
+  animation: fjContemplate 4s ease-in-out infinite;
+}
+@keyframes fjContemplate {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+.fj-v-pensando .fj-spark {
+  animation: fjSparkDim 2.4s ease-in-out infinite;
+}
+@keyframes fjSparkDim {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+.fj-thinking-dots {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+.fj-thinking-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FB8A3C;
+  box-shadow: 0 0 8px var(--fj-halo);
+  animation: fjDotPulse 1.4s ease-in-out infinite;
+}
+.fj-thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+.fj-thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes fjDotPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50%      { opacity: 1;    transform: scale(1.2); }
+}
+
+/* 03 · buscando */
+.fj-radar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(108, 196, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.fj-radar-ring.fj-radar-r1 { width: 60%; height: 60%; }
+.fj-radar-ring.fj-radar-r2 { width: 87%; height: 87%; animation: fjRingPulse 2.4s ease-in-out infinite; }
+.fj-radar-ring.fj-radar-r3 { width: 113%; height: 113%; opacity: 0.5; }
+@keyframes fjRingPulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.6; }
+}
+.fj-radar-sweep {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(108, 196, 255, 0.85) 35deg, rgba(108, 196, 255, 0.3) 70deg, transparent 100deg);
+  -webkit-mask: radial-gradient(circle, transparent 38%, #000 39%, #000 100%);
+          mask: radial-gradient(circle, transparent 38%, #000 39%, #000 100%);
+  animation: fjSpin 2.4s linear infinite;
+}
+@keyframes fjSpin { to { transform: rotate(360deg); } }
+.fj-v-buscando .fj-logo { position: relative; z-index: 2; }
+
+/* 04 · trabajando */
+.fj-hammer {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 30%;
+  height: 30%;
+  transform-origin: 50% 100%;
+  animation: fjHammerStrike 1.1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+.fj-hammer svg { width: 100%; height: 100%; }
+@keyframes fjHammerStrike {
+  0%   { transform: translate(-50%, -20px) rotate(-40deg); }
+  35%  { transform: translate(-50%,  16px) rotate( 10deg); }
+  50%  { transform: translate(-50%,  20px) rotate(  0deg); }
+  65%  { transform: translate(-50%,  16px) rotate(-10deg); }
+  100% { transform: translate(-50%, -20px) rotate(-40deg); }
+}
+.fj-hit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  height: 38%;
+  border: 1.5px solid var(--fj-halo);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  animation: fjHitRing 1.1s ease-out infinite;
+}
+@keyframes fjHitRing {
+  0%, 45% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  55%     { opacity: 1; }
+  100%    { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
+}
+.fj-v-trabajando .fj-cuerpo {
+  animation: fjCuerpoSquash 1.1s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+@keyframes fjCuerpoSquash {
+  0%, 40%, 70%, 100% { transform: scaleY(1); }
+  50%, 60%           { transform: scaleY(0.96); }
+}
+.fj-impact-spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #FFF3E2;
+  box-shadow: 0 0 6px var(--fj-halo);
+  opacity: 0;
+  animation: fjSparkBurst 1.1s ease-out infinite;
+}
+@keyframes fjSparkBurst {
+  0%, 45% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  55%     { opacity: 1; }
+  100%    { opacity: 0; transform: var(--fj-end) scale(0.2); }
+}
+
+/* 05 · reparando */
+.fj-v-reparando .fj-cara {
+  animation: fjSlotInCara 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes fjSlotInCara {
+  0%, 10%   { transform: translate(-50px, -20px) rotate(-12deg); opacity: 0; }
+  35%       { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  55%       { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  75%, 100% { opacity: 0; transform: translate(0, 0) scale(0.9); }
+}
+.fj-v-reparando .fj-cuerpo {
+  animation: fjSlotInCuerpo 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes fjSlotInCuerpo {
+  0%, 20%   { transform: translate(50px, -10px) rotate(8deg); opacity: 0; }
+  45%       { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  65%       { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  80%, 100% { opacity: 0; transform: translate(0, 0) scale(0.9); }
+}
+.fj-v-reparando .fj-base {
+  animation: fjSlotInBase 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes fjSlotInBase {
+  0%, 30%   { transform: translate(0, 40px); opacity: 0; }
+  55%       { transform: translate(0, 0); opacity: 1; }
+  72%       { transform: translate(0, 0); opacity: 1; }
+  85%, 100% { opacity: 0; transform: translate(0, 0) scale(0.9); }
+}
+.fj-v-reparando .fj-spark {
+  animation: fjSparkReveal 3.2s ease-out infinite;
+}
+@keyframes fjSparkReveal {
+  0%, 60% { opacity: 0; transform: scale(0) rotate(-90deg); }
+  72%     { opacity: 1; transform: scale(1.4) rotate(0deg); }
+  85%     { opacity: 1; transform: scale(1) rotate(0deg); }
+  100%    { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.fj-v-reparando.fj-loader::after {
+  content: "";
+  position: absolute;
+  inset: 35% 28% auto 28%;
+  height: 35%;
+  background: radial-gradient(circle, rgba(102, 224, 163, 0.4) 0%, transparent 70%);
+  opacity: 0;
+  animation: fjRepairGlow 3.2s ease-out infinite;
+  pointer-events: none;
+  border-radius: 50%;
+}
+@keyframes fjRepairGlow {
+  0%, 60% { opacity: 0; }
+  72%     { opacity: 0.6; }
+  100%    { opacity: 0; }
+}
+
+/* 06 · finalizado */
+.fj-v-finalizado .fj-spark { opacity: 0.85; }
+.fj-check-stamp {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: 42%;
+  height: 42%;
+  transform: translate(-50%, 0) scale(0);
+  opacity: 0;
+  animation: fjCheckStamp 3.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  filter: drop-shadow(0 4px 16px rgba(34, 197, 94, 0.4));
+}
+.fj-check-stamp svg { width: 100%; height: 100%; }
+@keyframes fjCheckStamp {
+  0%, 20%  { opacity: 0; transform: translate(-50%, -50px) scale(0.3); }
+  35%      { opacity: 1; transform: translate(-50%, 4px) scale(0.9); }
+  45%      { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+  55%      { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  85%      { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100%     { opacity: 0; transform: translate(-50%, 0) scale(0.92); }
+}
+.fj-tick {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: fjTickDraw 3.2s ease-out infinite;
+}
+@keyframes fjTickDraw {
+  0%, 38%  { stroke-dashoffset: 24; }
+  58%      { stroke-dashoffset: 0; }
+  100%     { stroke-dashoffset: 0; }
+}
+.fj-celebrate-ring {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  width: 42%;
+  height: 42%;
+  border: 2px solid var(--fj-mint);
+  border-radius: 50%;
+  transform: translate(-50%, 0) scale(0.5);
+  opacity: 0;
+  animation: fjCelebrateRing 3.2s ease-out infinite;
+}
+@keyframes fjCelebrateRing {
+  0%, 38% { opacity: 0; transform: translate(-50%, 0) scale(0.5); }
+  50%     { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
+  75%     { opacity: 0; transform: translate(-50%, 0) scale(2.2); }
+  100%    { opacity: 0; transform: translate(-50%, 0) scale(2.2); }
+}
+.fj-confetti {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--fj-mint);
+  border-radius: 1px;
+  opacity: 0;
+  animation: fjConfettiBurst 3.2s ease-out infinite;
+}
+@keyframes fjConfettiBurst {
+  0%, 42%  { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  52%      { opacity: 1; }
+  100%     { opacity: 0; transform: translate(var(--fj-dx), var(--fj-dy)) rotate(var(--fj-rot)); }
+}
+
+/* 07 · generando (tres variantes: dots / sweep / progress) */
+.fj-stream-dots {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.fj-stream-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FB8A3C;
+  box-shadow: 0 0 12px var(--fj-halo);
+  animation: fjStreamDot 1.4s ease-in-out infinite;
+}
+.fj-stream-dots span:nth-child(2) { animation-delay: 0.16s; }
+.fj-stream-dots span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes fjStreamDot {
+  0%, 60%, 100% { opacity: 0.3; transform: scale(0.7) translateY(0); }
+  30%           { opacity: 1;   transform: scale(1.15) translateY(-4px); }
+}
+.fj-v-generando .fj-logo { animation: fjStreamBreath 2.4s ease-in-out infinite; }
+@keyframes fjStreamBreath {
+  0%, 100% { filter: drop-shadow(0 8px 24px rgba(251, 138, 60, 0.25)); }
+  50%      { filter: drop-shadow(0 10px 32px rgba(251, 138, 60, 0.5)); }
+}
+.fj-stream-cursor {
+  width: 2px;
+  height: 14px;
+  background: #FB8A3C;
+  margin-left: 2px;
+  animation: fjCursorBlink 0.8s steps(2) infinite;
+  box-shadow: 0 0 8px var(--fj-halo);
+  border-radius: 1px;
+}
+@keyframes fjCursorBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+.fj-stream-sweep {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 195, 140, 0.8) 40deg, transparent 90deg);
+  -webkit-mask: radial-gradient(circle, transparent 30%, #000 32%, #000 100%);
+          mask: radial-gradient(circle, transparent 30%, #000 32%, #000 100%);
+  animation: fjSpin 1.6s linear infinite;
+}
+.fj-progress-track {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 4px;
+  background: rgba(251, 138, 60, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.fj-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FFC48C, #FB8A3C);
+  box-shadow: 0 0 10px var(--fj-halo);
+  border-radius: 2px;
+  animation: fjProgressFill 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes fjProgressFill {
+  0%   { width: 0%; }
+  70%  { width: 100%; }
+  100% { width: 100%; }
+}
+.fj-v-generando-c .fj-logo { animation: fjStreamBreath 2s ease-in-out infinite; }
+
+/* Timeline de progreso (hoy la usa el panel «Creando…», creacion-en-curso.tsx): icono grande del yunque
+ * (fase activa) + filas con fases REALES de un mensaje en curso, sin
+ * duraciones inventadas — ver ese componente. El círculo de estado de
+ * cada fila es el mismo `.task-status` del mockup de marca (mismo tamaño,
+ * 22px, mismo padding de fila): a tamaño de spinner el dibujo del yunque
+ * se vuelve ilegible, así que aquí solo se usa el icono grande, una vez,
+ * y las filas llevan un círculo simple — pero con el mismo aire que en
+ * el mockup, no una lista apretada. */
+.fj-timeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: color-mix(in oklab, var(--muted) 40%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  border-radius: 14px;
+  padding: 16px 14px 6px;
+}
+.fj-timeline-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.fj-timeline-state-label {
+  font-size: 10.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--fj-halo);
+  font-weight: 600;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.fj-timeline {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.fj-timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+}
+.fj-timeline-row + .fj-timeline-row {
+  border-top: 1px solid var(--border);
+}
+.fj-timeline-status {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+}
+.fj-timeline-row--running .fj-timeline-status {
+  border-color: var(--fj-halo);
+  background: color-mix(in oklab, var(--fj-halo) 12%, transparent);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--fj-halo) 30%, transparent);
+}
+.fj-timeline-row--running .fj-timeline-status::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fj-halo);
+  animation: fjTaskPulse 1s ease-in-out infinite;
+}
+@keyframes fjTaskPulse {
+  0%, 100% { transform: scale(0.6); opacity: 0.6; }
+  50%      { transform: scale(1.2); opacity: 1; }
+}
+.fj-timeline-row--done .fj-timeline-status {
+  border-color: var(--fj-mint);
+  background: var(--fj-mint);
+}
+.fj-timeline-row--done .fj-timeline-status::after {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1.5px);
+}
+.fj-timeline-label {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.fj-timeline-row--running .fj-timeline-label {
+  font-weight: 500;
+}
+.fj-timeline-row--pending .fj-timeline-label,
+.fj-timeline-row--done .fj-timeline-label {
+  color: var(--muted-foreground);
+}
+
+/* Estado «detenido»: el modelo dejó de responder a medias — señal REAL
+ * (`agentStalled()`, agent-loop.ts), no una animación de adorno. El
+ * yunque se queda quieto y apagado (no "trabajando") y una insignia
+ * ámbar con dos barras de pausa lo deja claro incluso a tamaño pequeño,
+ * donde el resto de estados con adornos (radar, martillo…) no se leen. */
+.fj-v-detenido .fj-logo {
+  filter: grayscale(0.35) drop-shadow(0 8px 20px rgba(251, 138, 60, 0.12));
+  animation: fjIdleBreath 3s ease-in-out infinite;
+}
+@keyframes fjIdleBreath {
+  0%, 100% { opacity: 0.8; }
+  50%      { opacity: 0.6; }
+}
+.fj-pause-badge {
+  position: absolute;
+  bottom: -4%;
+  right: -4%;
+  width: 42%;
+  height: 42%;
+  filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.45));
+  animation: fjPauseBadgePulse 1.8s ease-in-out infinite;
+}
+.fj-pause-badge svg {
+  width: 100%;
+  height: 100%;
+}
+@keyframes fjPauseBadgePulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.06); }
+}
+
+/* ——— Panel «Creando…» (creacion-en-curso.tsx) ———
+ * Mismo lenguaje que la maqueta de marca «Forja IA · Creando algo»: cabecera
+ * con punto vivo, título grande, «Paso N de M», el yunque del estado real y
+ * la línea de tiempo con el dato de cada paso. La barra de la fila en marcha
+ * es INDETERMINADA a propósito: no se sabe cuánto falta, y una barra que se
+ * llena en un tiempo fijo sería inventárselo. */
+.fj-creacion { padding-top: 12px; }
+.fj-creacion-cabecera {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 0 4px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.fj-creacion-marca {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted-foreground);
+}
+.fj-creacion-punto {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--fj-mint); box-shadow: 0 0 8px var(--fj-mint);
+  animation: fjBlink 1.6s ease-in-out infinite;
+}
+@keyframes fjBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.fj-creacion-badge {
+  max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--border); background: color-mix(in oklab, var(--muted) 60%, transparent);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted-foreground);
+}
+/* Escena: Chispa forjando a la izquierda, título, paso y barra a la derecha. */
+.fj-creacion-escena {
+  display: flex; align-items: center; gap: 12px;
+  padding: 4px 4px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.fj-creacion-yunque { position: relative; flex: none; width: 84px; }
+.fj-creacion-chispa-mini { flex: none; margin-right: -2px; }
+.fj-creacion-segmentos { display: flex; gap: 4px; margin-top: 8px; }
+.fj-creacion-segmentos span {
+  position: relative; flex: 1; height: 6px; border-radius: 99px; overflow: hidden;
+  background: color-mix(in oklab, var(--muted-foreground) 18%, transparent);
+}
+.fj-creacion-segmentos span[data-estado="done"] { background: linear-gradient(90deg, #fb923c, #f97316 50%, #ef4444); }
+.fj-creacion-segmentos span[data-estado="running"] { background: color-mix(in oklab, #f97316 28%, transparent); }
+.fj-creacion-segmentos span[data-estado="running"]::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, #f97316, transparent);
+  animation: fjIndeterminada 1.2s ease-in-out infinite;
+}
+.fj-creacion-titulo { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.fj-creacion-sub { font-size: 12px; color: var(--muted-foreground); margin-bottom: 4px; }
+.fj-creacion-sub strong { color: var(--fj-halo); font-weight: 600; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.fj-creacion-meta {
+  display: block; margin-top: 1px; font-size: 11px; color: var(--muted-foreground);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere;
+}
+.fj-timeline-row--done .fj-creacion-meta { color: color-mix(in oklab, var(--fj-mint) 80%, var(--foreground)); }
+.fj-creacion-barra {
+  display: block; position: relative; overflow: hidden; margin-top: 6px; height: 2px; border-radius: 1px;
+  background: color-mix(in oklab, var(--fj-halo) 12%, transparent);
+}
+.fj-creacion-barra::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 35%;
+  background: linear-gradient(90deg, transparent, var(--fj-halo), transparent);
+  animation: fjIndeterminada 1.4s ease-in-out infinite;
+}
+@keyframes fjIndeterminada { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.fj-creacion-pie {
+  padding: 8px 4px 6px; margin-top: 4px; border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--muted-foreground); font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.fj-creacion-resumen {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 8px;
+  font-size: 12px; color: var(--muted-foreground);
+}
+.fj-creacion-check {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--fj-mint); color: #fff;
+}
+.fj-creacion-mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; overflow-wrap: anywhere; }
+
+/* Escribiendo (charla normal): tres puntos ligeros, no el yunque de crear. */
+.fj-escribiendo { display: inline-flex; gap: 4px; align-items: center; padding: 4px 0; }
+.fj-escribiendo span {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--fj-halo);
+  animation: fjEscribiendo 1.2s ease-in-out infinite;
+}
+.fj-escribiendo span:nth-child(2) { animation-delay: 0.15s; }
+.fj-escribiendo span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes fjEscribiendo { 0%, 60%, 100% { opacity: 0.3; transform: scale(0.7); } 30% { opacity: 1; transform: scale(1.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fj-creacion-punto, .fj-creacion-barra::after, .fj-creacion-segmentos span::after, .fj-escribiendo span { animation: none !important; }
+}
+
+/* Quien pide menos movimiento en el sistema no ve ninguno de estos efectos. */
+@media (prefers-reduced-motion: reduce) {
+  .stagger-in,
+  .panel-in,
+  .msg-in,
+  .generating,
+  .aurora::before,
+  .aurora::after,
+  .aurora i,
+  .stream-dots::after,
+  /* Utilidades de Tailwind que no pasan por las clases de arriba: el
+   * esqueleto y los puntos que laten. animate-spin se queda: un spinner
+   * quieto parece colgado, y es la única señal de que algo carga. */
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+  .stagger-in {
+    opacity: 1;
+  }
+  .lift-card {
+    transition: none;
+  }
+  .lift-card:hover {
+    transform: none;
+  }
+
+  /* Forja State Loader: todo el subárbol deja de moverse de golpe. */
+  .fj-loader,
+  .fj-loader *,
+  .fj-loader::after {
+    animation: none !important;
+  }
+  /* Sin animación, algunas piezas se quedan en su fotograma de reposo
+   * (opacity/scale en 0) porque solo el keyframe las hace visibles:
+   * aquí se fuerza el estado final útil en vez de dejarlas invisibles
+   * o mal colocadas. */
+  .fj-check-stamp,
+  .fj-v-reparando .fj-cara,
+  .fj-v-reparando .fj-cuerpo,
+  .fj-v-reparando .fj-base,
+  .fj-v-reparando .fj-spark {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .fj-hammer {
+    transform: translate(-50%, -20px) rotate(-40deg) !important;
+  }
+  .fj-celebrate-ring,
+  .fj-confetti,
+  .fj-hit-ring,
+  .fj-impact-spark,
+  .fj-v-creando.fj-loader::after,
+  .fj-v-reparando.fj-loader::after {
+    display: none !important;
+  }
+  .fj-timeline-row--running .fj-timeline-status::after {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   Kit de optimización móvil (prototipo «Fusión Definitiva»)
+   Superficie táctil .raise, mascota .chispa, barra de pestañas y
+   cápsula del compositor. Todo cuelga de los tokens del tema, así que sigue
+   al acento y al claro/oscuro sin tocar nada más.
+   ========================================================================== */
+/* Dentro de @layer components: así las utilidades de Tailwind (lg:hidden…)
+   siguen ganando. Fuera de capa, estas reglas anulaban lg:hidden y la barra
+   inferior aparecía también en escritorio. */
+@layer components {
+.raise {
+  box-shadow:
+    0 1px 0 color-mix(in oklab, white 55%, transparent) inset,
+    0 8px 18px -12px color-mix(in oklab, black 40%, transparent),
+    0 1px 3px color-mix(in oklab, black 10%, transparent);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.dark .raise {
+  box-shadow:
+    0 1px 0 color-mix(in oklab, white 7%, transparent) inset,
+    0 12px 24px -12px rgba(0, 0, 0, 0.8),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.raise:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Chispa, la mascota (components/forja/chispa.tsx): volumen por luces en el
+   SVG y aquí solo el movimiento. Llama que ondea, respira y parpadea; martillo
+   al forjar, saludo al terminar, humo y gota de sudor en un fallo. */
+.chispa {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 14px 14px rgb(200 60 10 / 0.26));
+}
+.chispa--avatar { filter: drop-shadow(0 2px 3px rgb(200 60 10 / 0.3)); }
+.chispa--quieta * { animation: none !important; }
+.chispa--error { filter: drop-shadow(0 12px 12px rgb(120 40 30 / 0.22)) saturate(0.8); }
+.chispa-vive {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  animation: chispa-respira 3.4s ease-in-out infinite;
+}
+.chispa-llama {
+  transform-box: view-box;
+  transform-origin: 100px 205px;
+  animation: chispa-llama 1.6s ease-in-out infinite;
+}
+.chispa-parpadeo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chispa-parpadeo 4.5s infinite;
+}
+.chispa-martillo {
+  transform-box: view-box;
+  transform-origin: 160px 126px;
+  animation: chispa-martillo 0.9s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+.chispa-saluda {
+  transform-box: view-box;
+  transform-origin: 150px 150px;
+  animation: chispa-saluda 1.8s ease-in-out infinite;
+}
+.chispa-gota { animation: chispa-gota 2.2s ease-in infinite; }
+/* «pensando»: los puntos de la nube se encienden por turnos */
+.chispa-punto {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chispa-punto 1.2s ease-in-out infinite;
+}
+.chispa-punto--2 { animation-delay: 0.2s; }
+.chispa-punto--3 { animation-delay: 0.4s; }
+@keyframes chispa-punto { 0%, 60%, 100% { opacity: 0.35; transform: scale(0.8); } 30% { opacity: 1; transform: scale(1.15); } }
+.chispa-humo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chispa-humo 3s ease-out infinite;
+}
+.chispa-humo--2 { animation-delay: 1.4s; }
+@keyframes chispa-respira { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.015); } }
+@keyframes chispa-llama { 0%, 100% { transform: skewX(0) scaleY(1); } 33% { transform: skewX(-2.5deg) scaleY(1.025); } 66% { transform: skewX(2deg) scaleY(0.99); } }
+@keyframes chispa-parpadeo { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes chispa-martillo { 0%, 100% { transform: rotate(-38deg); } 55% { transform: rotate(16deg); } 62% { transform: rotate(10deg); } }
+@keyframes chispa-saluda { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes chispa-gota { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+@keyframes chispa-humo { 0% { transform: translateY(10px) scale(0.6); opacity: 0; } 30% { opacity: 0.55; } 100% { transform: translateY(-34px) scale(1.4); opacity: 0; } }
+/* Lumen, el avatar principal (chispa.tsx): robot cubo como los agentes de
+   Tinta. Respira, parpadea su pantalla, la chispa de la antena ondea, saluda
+   con el brazo y, al trabajar, golpea y llena la barra de su pantalla. */
+.lumen { filter: drop-shadow(0 10px 12px rgb(60 40 20 / 0.18)); }
+.lumen.chispa--avatar { filter: drop-shadow(0 2px 3px rgb(60 40 20 / 0.25)); }
+.lumen.chispa--error { filter: drop-shadow(0 10px 12px rgb(120 40 30 / 0.2)); }
+.lumen-respira { transform-box: view-box; transform-origin: 100px 205px; animation: chispa-respira 3.4s ease-in-out infinite; }
+.lumen-chispa { transform-box: fill-box; transform-origin: 50% 90%; animation: chispa-llama 1.6s ease-in-out infinite; }
+.lumen-parpadeo { transform-box: fill-box; transform-origin: center; animation: chispa-parpadeo 4.5s infinite; }
+.lumen-saluda { transform-box: fill-box; transform-origin: 50% 0%; animation: lumen-saluda 1.6s ease-in-out infinite; }
+.lumen-golpe { transform-box: fill-box; transform-origin: 50% 0%; animation: lumen-golpe 0.9s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+.lumen-progreso { transform-box: fill-box; transform-origin: left center; animation: lumen-progreso 1.6s ease-in-out infinite; }
+@keyframes lumen-saluda { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+@keyframes lumen-golpe { 0%, 100% { transform: rotate(-10deg); } 55% { transform: rotate(14deg); } }
+@keyframes lumen-progreso { 0% { transform: scaleX(0.15); } 70%, 100% { transform: scaleX(1); } }
+/* sombra en el suelo que acompaña la respiración */
+.chispa-suelo {
+  width: 46%;
+  height: 12px;
+  margin: -4px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(120 40 0 / 0.26), transparent);
+}
+/* chispas que saltan al golpear el yunque */
+.chispa-chispas { position: absolute; inset: 0; pointer-events: none; }
+.chispa-chispas i {
+  position: absolute;
+  left: 70%;
+  top: 74%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(#fff7c2, #ffb020 60%, transparent 70%);
+  box-shadow: 0 0 6px 2px #ffb020;
+  opacity: 0;
+  animation: chispa-salta 0.9s ease-out infinite;
+}
+.chispa-chispas i:nth-child(1) { --x: 10px; --y: -40px; animation-delay: 0.5s; }
+.chispa-chispas i:nth-child(2) { --x: -26px; --y: -24px; animation-delay: 0.52s; }
+.chispa-chispas i:nth-child(3) { --x: 24px; --y: -30px; animation-delay: 0.55s; }
+.chispa-chispas i:nth-child(4) { --x: 30px; --y: -8px; animation-delay: 0.58s; }
+@keyframes chispa-salta { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0; } }
+/* bocadillo de la bienvenida */
+/* v4.74.0 (pulido visual): el bocadillo se tiñe del acento vivo — era el
+ * único elemento de la escena de bienvenida que ignoraba el tema de color. */
+.chispa-bocadillo {
+  position: relative;
+  border: 1px solid color-mix(in oklab, var(--forja-acento) 28%, var(--border));
+  border-radius: 14px;
+  background: var(--card);
+  padding: 5px 12px;
+  font-size: 12.5px;
+  box-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.3);
+}
+
+/* v4.74.0 (pulido visual): halo de presencia detrás de la mascota. Un
+ * radial del acento, estático (cero coste de animación), que da profundidad
+ * a la escena de bienvenida en claro y en oscuro. Los hijos se levantan
+ * encima del halo sin tocar el DOM del welcome. */
+.chispa-escenario { position: relative; }
+.chispa-escenario::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(21rem, 80vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--forja-acento) 13%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.chispa-escenario > * {
+  position: relative;
+  z-index: 1;
+}
+.chispa-bocadillo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transform: translateX(-50%) rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chispa *,
+  .chispa-chispas i { animation: none !important; }
+}
+
+/* Cabecera flotante: la misma cápsula que la barra de pestañas, arriba. Se
+   separa de los bordes, respeta la zona segura (muesca / barra de estado) y
+   el cristal deja ver el chat que pasa por debajo al hacer scroll. */
+.forja-cabecera {
+  margin: calc(6px + env(safe-area-inset-top, 0px)) 8px 0;
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, white 60%, transparent) inset,
+    0 14px 30px -18px rgb(60 25 5 / 0.35),
+    0 3px 10px -6px rgb(0 0 0 / 0.12);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+}
+.dark .forja-cabecera {
+  box-shadow:
+    0 1px 0 color-mix(in oklab, white 8%, transparent) inset,
+    0 16px 34px -16px rgb(0 0 0 / 0.75);
+}
+@media (min-width: 640px) {
+  .forja-cabecera { margin-left: 12px; margin-right: 12px; }
+}
+
+/* Barra de pestañas flotante: retirada en v4.82.0 (referencia del usuario:
+   «los botones se pudieran añadir al chat donde se escribe»). Sus accesos
+   viven ahora en la fila inferior del compositor (chat-input.tsx). */
+}
+
+/* Barra de páginas deslizable sin barra de desplazamiento visible. */
+@layer components {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Zoom al enfocar en iOS: Safari amplía cualquier campo con letra < 16px.
+ * Antes se evitaba bloqueando el zoom del todo (maximum-scale=1), lo que
+ * dejaba sin ampliar a quien lo necesita para leer. Fuera de capa a
+ * propósito: así gana a las utilidades text-sm/text-xs de cada campo, y
+ * solo en iOS (-webkit-touch-callout), sin tocar Android ni escritorio. */
+@supports (-webkit-touch-callout: none) {
+  @media (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+}
+
+/* ——— El equipo de 8 agentes dentro del panel «Creando…» (equipo-creando.tsx) ——— */
+.fj-equipo { margin: 10px 0 4px; padding: 10px 8px 8px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.07); }
+.fj-equipo-fila { display: flex; justify-content: space-between; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.fj-equipo-ag { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; opacity: .45; filter: saturate(.6); transition: opacity .3s, transform .3s, filter .3s; }
+.fj-equipo-ag.is-hecho { opacity: .8; filter: saturate(.9); }
+.fj-equipo-ag.is-activo { opacity: 1; filter: none; transform: translateY(-3px) scale(1.12); animation: fj-equipo-bote 1.1s ease-in-out infinite; }
+.fj-equipo-trabajo { margin: 8px 2px 0; font-size: 12px; line-height: 1.35; color: var(--muted-foreground, #b9b0a5); text-align: center; }
+@keyframes fj-equipo-bote { 50% { transform: translateY(-6px) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .fj-equipo-ag.is-activo { animation: none; } }
+
+/* ===== Compositor del chat con carcasa aurora (referencia del usuario) =====
+ * La tarjeta degradada que envuelve el cuadro de escribir: rosa → lila →
+ * cielo muy suaves, mezclados con el acento vivo para que el conjunto
+ * cambie de humor al cambiar el tema. Borde blanco translúcido y sombra
+ * suave, como la referencia. */
+.forja-compositor-hero {
+  position: relative;
+  padding: 7px;
+  border-radius: 30px;
+  background:
+    radial-gradient(120% 140% at 12% 8%,
+      color-mix(in oklab, #fb7185 22%, transparent) 0%, transparent 55%),
+    radial-gradient(120% 150% at 88% 18%,
+      color-mix(in oklab, var(--forja-acento) 18%, transparent) 0%, transparent 58%),
+    radial-gradient(140% 130% at 50% 100%,
+      color-mix(in oklab, #7dd3fc 22%, transparent) 0%, transparent 60%),
+    color-mix(in oklab, var(--card) 55%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, white 55%, transparent) inset,
+    0 18px 40px -20px color-mix(in oklab, var(--forja-acento) 45%, rgb(0 0 0 / 0.25));
+}
+.dark .forja-compositor-hero {
+  background:
+    radial-gradient(120% 140% at 12% 8%,
+      color-mix(in oklab, #fb7185 14%, transparent) 0%, transparent 55%),
+    radial-gradient(120% 150% at 88% 18%,
+      color-mix(in oklab, var(--forja-acento) 14%, transparent) 0%, transparent 58%),
+    radial-gradient(140% 130% at 50% 100%,
+      color-mix(in oklab, #7dd3fc 12%, transparent) 0%, transparent 60%),
+    color-mix(in oklab, var(--card) 70%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, white 7%, transparent) inset,
+    0 18px 40px -18px rgb(0 0 0 / 0.65);
+}
+
+/* Entrada del compositor y de la cápsula: suben y aparecen. Solo con
+ * movimiento permitido — reduced-motion las apaga aquí mismo. */
+@media (prefers-reduced-motion: no-preference) {
+  .forja-anim-sube { animation: forja-sube 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .forja-capsula-accion { animation: forja-capsula 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  /* el enviar respira con un halo del acento mientras se puede enviar */
+  .forja-enviar:not(:disabled) { animation: forja-enviar-vivo 2.6s ease-in-out infinite; }
+  /* las mascotas levitan en el hero y parpadean los ojos */
+  .mascota-levita { animation: mascota-flota 3.4s ease-in-out infinite; }
+  .mascota-ojos { animation: mascota-parpadeo 4.2s ease-in-out infinite; transform-origin: center; }
+  /* las tarjetas de mascotas hacen una entrada escalonada suave */
+  .forja-tarjeta-mascota { animation: forja-sube 0.4s ease both; }
+  .forja-tarjeta-mascota:nth-child(2) { animation-delay: 0.05s; }
+  .forja-tarjeta-mascota:nth-child(3) { animation-delay: 0.1s; }
+  .forja-tarjeta-mascota:nth-child(4) { animation-delay: 0.15s; }
+  .forja-tarjeta-mascota:nth-child(5) { animation-delay: 0.2s; }
+  .forja-tarjeta-mascota:nth-child(6) { animation-delay: 0.25s; }
+  /* v4.80 · barra de acción del chat (referencia del usuario): entra
+     deslizando desde abajo; sus iconos se inclinan al pasar el puntero y
+     los botones se hunden levemente al pulsar. reduced-motion apaga todo. */
+  .forja-barra-accion { animation: forja-sube 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .forja-barra-accion .forja-ba-icono { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .forja-barra-accion button:hover .forja-ba-icono { transform: translateY(-2px) rotate(-5deg); }
+  .forja-barra-accion button { transition: transform 0.15s ease, background-color 0.15s ease; }
+  .forja-barra-accion button:active { transform: scale(0.94); }
+}
+@keyframes forja-sube {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes forja-capsula {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes forja-enviar-vivo {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--forja-acento) 0%, transparent), 0 10px 24px -10px rgb(0 0 0 / 0.5); }
+  50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--forja-acento) 22%, transparent), 0 10px 24px -10px rgb(0 0 0 / 0.5); }
+}
+@keyframes mascota-flota {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes mascota-parpadeo {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.12); }
+  97% { transform: scaleY(1); }
+}
+
